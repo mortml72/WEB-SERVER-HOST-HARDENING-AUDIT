@@ -18,7 +18,6 @@ Private IP addresses, MAC addresses, external network identifiers, and local env
 
 
 ## Verification Commands
-## Verification Commands
 
 | Phase | Sanitized Command | What It Verified / Outcome |
 | :--- | :--- | :--- |

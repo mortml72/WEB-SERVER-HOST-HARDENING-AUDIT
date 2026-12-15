@@ -16,6 +16,8 @@ Documented lab audit focused on checking external network exposure against local
 ## Sanitization Note
 Private IP addresses, MAC addresses, external network identifiers, and local environment details have been omitted or generalized so the repository documents methodology and outcomes without exposing private network details.
 
+
+## Verification Commands
 Phase	Sanitized Command	What It Verified / Outcome
 External Exposure	nmap -sV -p- <TARGET_IP>	Confirmed only intended service ports (SSH and HTTP) were externally reachable.
 HTTP & Web Surface	curl -I http://<TARGET_IP>	Verified HTTP response headers and confirmed no unnecessary server exposure or active TLS listener on port 443.

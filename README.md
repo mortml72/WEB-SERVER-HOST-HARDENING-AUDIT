@@ -15,3 +15,11 @@ Documented lab audit focused on checking external network exposure against local
 
 ## Sanitization Note
 Private IP addresses, MAC addresses, external network identifiers, and local environment details have been omitted or generalized so the repository documents methodology and outcomes without exposing private network details.
+
+Phase	Sanitized Command	What It Verified / Outcome
+External Exposure	nmap -sV -p- <TARGET_IP>	Confirmed only intended service ports (SSH and HTTP) were externally reachable.
+HTTP & Web Surface	curl -I http://<TARGET_IP>	Verified HTTP response headers and confirmed no unnecessary server exposure or active TLS listener on port 443.
+Local Port Check	sudo ss -tulpn	Matched active local listening daemons against external scan results to rule out hidden listeners.
+Firewall Policy	sudo ufw status verbose	Confirmed default-deny incoming policy with explicit allow rules limited to required ports.
+SSH Hardening	sudo sshd -T | grep -E "permitrootlogin|pubkeyauthentication|passwordauthentication"	Verified root login disabled, password authentication disabled, and key-based authentication enforced.
+Apache Config	sudo apache2ctl -t && grep -R "Indexes" /etc/apache2/	Validated syntax with explicit ServerName set and audited directory listing (Indexes) configuration.
